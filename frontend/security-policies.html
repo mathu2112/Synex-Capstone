@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNEX | Security Policies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <h2>SYNEX</h2>
+        </div>
+
+        <div class="workspace">
+
+            <p class="section-label">WORKSPACE</p>
+
+            <div class="workspace-card">
+                <div class="workspace-icon">SX</div>
+                <div>
+                    <h4>Production</h4>
+                    <small>Connected agents</small>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <a href="#">Dashboard</a>
+                <a href="#">Live Monitoring & Explorer</a>
+                <a href="#">Threat Detection</a>
+                <a href="#">Security Alerts <span>2</span></a>
+                <a href="#">Audit Logs</a>
+            </nav>
+
+            <p class="section-label administration">ADMINISTRATION</p>
+
+            <nav class="navigation">
+                <a href="index.html">Agent Management</a>
+                <a href="security-policies.html" class="active">
+                    Security Policies
+                </a>
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="gateway-status">
+                <small>● Security gateway</small>
+                <strong>Operational</strong>
+            </div>
+
+            <p>ⓘ Help & Documentation</p>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                Security Console /
+                <strong>Security Policies & Access Control</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <input type="search" placeholder="Search SYNEX">
+
+                <button class="notification" type="button">
+                    ♧
+                </button>
+
+                <div class="profile">
+                    <div class="profile-icon">AM</div>
+                    <div>
+                        <strong>Avery Mitchell</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Security Policies & Access Control</h1>
+                    <p>
+                        Define agent permissions, protect resources
+                        and control sensitive information.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="policy-notice">
+                <strong>Security gateway enforcement</strong>
+                <p>
+                    Configured policies determine how agents
+                    communicate and access protected resources.
+                    All policy changes are subject to gateway enforcement.
+                </p>
+            </div>
+
+
+            <!-- AGENT COMMUNICATION -->
+
+            <div class="policy-section">
+
+                <div class="policy-section-heading">
+                    <div>
+                        <h3>Agent Communication Permissions</h3>
+                        <p>
+                            Control which agents can communicate
+                            with other agents.
+                        </p>
+                    </div>
+
+                    <button class="register-button"
+                        type="button"
+                        data-create="communication">
+                        + Create policy
+                    </button>
+                </div>
+
+                <div class="policy-table-wrapper">
+                    <table class="policy-table">
+
+                        <thead>
+                            <tr>
+                                <th>POLICY ID</th>
+                                <th>SOURCE AGENT</th>
+                                <th>TARGET</th>
+                                <th>ACTION</th>
+                                <th>POLICY STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="communicationPolicies"></tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+
+            <!-- RESOURCE ACCESS -->
+
+            <div class="policy-section">
+
+                <div class="policy-section-heading">
+                    <div>
+                        <h3>Protected Resource Access Permissions</h3>
+                        <p>
+                            Manage agent access to protected
+                            system resources.
+                        </p>
+                    </div>
+
+                    <button class="register-button"
+                        type="button"
+                        data-create="resource">
+                        + Create policy
+                    </button>
+                </div>
+
+                <div class="policy-table-wrapper">
+                    <table class="policy-table">
+
+                        <thead>
+                            <tr>
+                                <th>POLICY ID</th>
+                                <th>AGENT</th>
+                                <th>PROTECTED RESOURCE</th>
+                                <th>ACTION</th>
+                                <th>POLICY STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="resourcePolicies"></tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+
+            <!-- SENSITIVE INFORMATION -->
+
+            <div class="policy-section">
+
+                <div class="policy-section-heading">
+                    <div>
+                        <h3>Sensitive Information Detection Rules</h3>
+                        <p>
+                            Configure rules to detect and control
+                            sensitive information.
+                        </p>
+                    </div>
+
+                    <button class="register-button"
+                        type="button"
+                        data-create="sensitive">
+                        + Create policy
+                    </button>
+                </div>
+
+                <div class="policy-table-wrapper">
+                    <table class="policy-table">
+
+                        <thead>
+                            <tr>
+                                <th>POLICY ID</th>
+                                <th>DETECTION RULE</th>
+                                <th>DETECTION TYPE</th>
+                                <th>ACTION</th>
+                                <th>POLICY STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="sensitivePolicies"></tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- CREATE / EDIT POLICY MODAL -->
+
+<div class="modal" id="policyModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <span class="modal-brand">SYNEX CONTROL</span>
+                <h2 id="policyModalTitle">Create policy</h2>
+            </div>
+
+            <button class="modal-close"
+                type="button"
+                id="closePolicyModal">×</button>
+        </div>
+
+        <form id="policyForm">
+
+            <input type="hidden" id="policyCategory">
+            <input type="hidden" id="originalPolicyId">
+
+            <div class="form-group">
+                <label for="policyId">Policy / rule name</label>
+                <input type="text" id="policyId"
+                    placeholder="e.g. POL-COM-01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="policySource">Source agent / detection rule</label>
+                <input type="text" id="policySource"
+                    placeholder="e.g. Researcher" required>
+            </div>
+
+            <div class="form-group">
+                <label for="policyTarget">Target / protected resource</label>
+                <input type="text" id="policyTarget"
+                    placeholder="e.g. Planner" required>
+            </div>
+
+            <div class="form-group">
+                <label for="policyAction">Configured action</label>
+                <select id="policyAction">
+                    <option value="Allow">Allow</option>
+                    <option value="Block">Block</option>
+                    <option value="Monitor">Monitor</option>
+                    <option value="Hold">Hold</option>
+                </select>
+            </div>
+
+            <div class="modal-buttons">
+
+                <button type="button" id="cancelPolicy">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-button">
+                    Save policy
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- DISABLE CONFIRMATION -->
+
+<div class="modal" id="disablePolicyModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <span class="modal-brand">SYNEX CONTROL</span>
+                <h2 id="disableTitle">Disable policy?</h2>
+            </div>
+
+            <button class="modal-close"
+                type="button"
+                id="closeDisableModal">×</button>
+        </div>
+
+        <div class="disable-warning">
+            <strong>Warning</strong>
+            <p>
+                This change will immediately affect future
+                gateway decisions. Existing audit records
+                will remain unchanged.
+            </p>
+        </div>
+
+        <div class="modal-buttons">
+
+            <button type="button" id="cancelDisable">
+                Cancel
+            </button>
+
+            <button type="button"
+                class="danger-button"
+                id="confirmDisable">
+                Confirm change
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="security-policies.js"></script>
+
+</body>
+</html>

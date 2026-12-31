@@ -1,0 +1,33 @@
+[
+  {
+    "agentId": "AGT-001",
+    "agentName": "Security Agent",
+    "agentType": "Security Monitoring",
+    "ipAddress": "192.168.1.101",
+    "port": 5001,
+    "status": "Active",
+    "registeredDate": "2026-12-20",
+    "lastCommunication": "2026-12-25 19:30:00"
+  },
+  {
+    "agentId": "AGT-002",
+    "agentName": "Response Controller",
+    "agentType": "Response Management",
+    "ipAddress": "192.168.1.102",
+    "port": 5002,
+    "status": "Inactive",
+    "registeredDate": "2026-12-21",
+    "lastCommunication": "2026-12-25 19:25:00",
+    "connectionDetails": "gateway://Response Management"
+  },
+  {
+    "agentId": "AGT-003",
+    "agentName": "Test agent",
+    "agentType": "Monitoring Agent",
+    "ipAddress": "127.0.0.1",
+    "port": 5001,
+    "status": "Active",
+    "registeredDate": "2026-12-26",
+    "lastCommunication": "Not connected"
+  }
+]
