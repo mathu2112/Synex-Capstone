@@ -1,0 +1,14 @@
+import {useState,useEffect} from 'react';
+import {ShieldCheck,ChevronDown,LayoutDashboard,Network,Radar,Bell,FileClock,Bot,KeyRound,Search,CircleHelp} from 'lucide-react';
+const nav=[['Dashboard',LayoutDashboard,'#dashboard'],['Live Monitoring & Explorer',Network,'#monitoring'],['Threat Detection',Radar,'#threats'],['Security Alerts',Bell,null,2],['Audit Logs',FileClock,'#audit']];
+const admin=[['Agent Management',Bot,'#agents'],['Security Policies',KeyRound,'#policies']];
+export default function Layout({page,title,children}){
+const [open,setOpen]=useState(false);
+useEffect(()=>{const k=e=>e.key==='Escape'&&setOpen(false),c=()=>setOpen(false);addEventListener('keydown',k);addEventListener('hashchange',c);return()=>{removeEventListener('keydown',k);removeEventListener('hashchange',c)}},[]);
+const item=([n,I,href,badge])=><a key={n} href={href||undefined} aria-current={n===page?'page':undefined}><I size={20}/><span>{n}</span>{badge&&<b>{badge}</b>}</a>;
+return <div className="app"><aside><div className="logo"><i><ShieldCheck size={22}/></i>SYNEX</div>
+<nav><small>WORKSPACE</small><button className="ws"><i>SX</i><span><strong>Production</strong><em>4 connected agents</em></span><ChevronDown size={16}/></button>{nav.map(item)}<small>ADMINISTRATION</small>{admin.map(item)}</nav>
+<footer><div><em>Security gateway</em><strong>Operational</strong></div><a><CircleHelp size={18}/><span>Help & documentation</span></a></footer></aside>
+<div className="main"><header><p>Security Console / <strong>{title}</strong></p><label className="search"><Search size={16}/><input placeholder="Search SYNEX"/></label><div className="alerts"><button className="bell" aria-label="Security alerts" aria-expanded={open} onClick={()=>setOpen(!open)}><Bell size={19}/></button>{open&&<div className="pop card"><h2>Security Alerts</h2><p>8 alerts · 2 unacknowledged</p>{[['ALT-880','Researcher → Secure Archive','Critical · Blocked'],['ALT-879','Analyst → Researcher','High · Held']].map(([id,who,s])=><a key={id} href="#audit"><strong>{who}</strong><em>{id} · {s}</em></a>)}</div>}</div><hr/><i className="av">AM</i><span className="me"><strong>Avery Mitchell</strong><em>Administrator</em></span><ChevronDown size={16}/></header><main>{children}</main></div><button className="help" aria-label="Help"><CircleHelp size={22}/></button></div>}
+export const Stat=({icon:I,tone,label,value,sub,href,pairs})=>{const T=href?'a':'div';return <T className="card stat" href={href}><i className={tone}><I size={20}/></i><div>{pairs?pairs.map(([k,v])=><span className="pair" key={k}><em>{k} agents</em><strong>{v}</strong></span>):<><em>{label}</em><strong>{value}</strong>{sub&&<em>{sub}</em>}</>}</div></T>};
+export const Head=({t,s,children})=><div className="head"><div><h2>{t}</h2><p>{s}</p></div>{children}</div>;
