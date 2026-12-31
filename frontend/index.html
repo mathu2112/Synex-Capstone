@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Synex | AI Security Monitor</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Main Application -->
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+    <div class="logo-brand">
+        <div class="synex-logo-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h2>SYNEX<span>.</span></h2>
+    </div>
+    <p>AI SECURITY MONITOR</p>
+</div>
+
+            
+<nav class="navigation">
+
+    <p class="nav-heading">WORKSPACE</p>
+
+    <div class="workspace-card">
+        <div class="workspace-icon">SX</div>
+        <div class="workspace-info">
+            <strong>Production</strong>
+            <span id="workspace-agent-count">Loading agents...</span>
+        </div>
+        <i class="fa-solid fa-chevron-right"></i>
+    </div>
+
+    <a href="#" class="nav-link" id="dashboard-nav-link" data-page="dashboard">
+        <span><i class="fa-solid fa-chart-pie"></i></span>
+        Dashboard
+    </a>
+
+    <a href="#" class="nav-link active" id="explorer-nav-link" data-page="explorer">
+        <span><i class="fa-solid fa-chart-line"></i></span>
+        Live Monitoring & Explorer
+    </a>
+
+    <a href="#" class="nav-link" id="threat-nav-link" data-page="threat-detection">
+        <span><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+        Threat Detection
+    </a>
+
+    <a href="#" class="nav-link" id="alerts-nav-link" data-page="security-alerts">
+        <span><i class="fa-solid fa-shield-halved"></i></span>
+        Security Alerts
+    </a>
+
+    <a href="#" class="nav-link" id="audit-nav-link" data-page="audit-logs">
+        <span><i class="fa-solid fa-clock-rotate-left"></i></span>
+        Audit Logs
+    </a>
+
+    <p class="nav-heading settings-heading">ADMINISTRATION</p>
+
+    <a href="#" class="nav-link" id="agents-nav-link" data-page="agent-management">
+        <span><i class="fa-solid fa-robot"></i></span>
+        Agent Management
+    </a>
+
+    <a href="#" class="nav-link" id="policies-nav-link" data-page="security-policies">
+        <span><i class="fa-solid fa-sliders"></i></span>
+        Security Policies
+    </a>
+
+</nav>
+
+            
+<div class="sidebar-footer">
+
+    <div class="gateway-status-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+    </div>
+
+    <div>
+        <strong>Security gateway</strong>
+        <span>
+            <span class="status-dot"></span>
+            Operational
+        </span>
+    </div>
+
+</div>
+
+<div class="sidebar-help">
+    <i class="fa-regular fa-circle-question"></i>
+    Help & documentation
+</div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            
+<header class="topbar">
+
+    <div class="topbar-left">
+        <h1 id="topbar-page-title">Live Monitoring</h1>
+    </div>
+
+    <div class="topbar-right">
+
+        <div class="topbar-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search SYNEX">
+        </div>
+
+        <button class="notification-button" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-dot"></span>
+        </button>
+
+        <div class="topbar-divider"></div>
+
+        
+<div class="admin-profile-wrapper">
+
+    <button class="admin-profile" id="admin-profile-button">
+
+        <div class="admin-avatar">SA</div>
+
+        <div class="admin-info">
+            <strong>Synex Admin</strong>
+        </div>
+
+        <i class="fa-solid fa-chevron-down profile-arrow"></i>
+
+    </button>
+
+    <div class="admin-dropdown" id="admin-dropdown">
+
+        <div class="dropdown-account">
+            <i class="fa-regular fa-user"></i>
+            <div>
+                <span>Signed in as</span>
+                <strong>Administrator</strong>
+            </div>
+        </div>
+
+        <button class="logout-button" id="logout-button">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            Log out
+        </button>
+
+    </div>
+
+</div>
+
+
+</header>
+
+
+
+            <!-- Interaction Details Page -->
+            <section class="dashboard-content"
+                id="interaction-details-page"
+                style="display: none;">
+
+                <div class="welcome-section">
+                    <h2 id="detail-title">Interaction Details</h2>
+                    <p>Complete gateway-inspected interaction record and security context.</p>
+                </div>
+
+
+                <!-- Record Overview -->
+                <div class="activity-section detail-section">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Record Overview</h2>
+                            <p>Information about this agent interaction.</p>
+                        </div>
+
+                        <span id="detail-decision" class="decision-badge">N/A</span>
+                    </div>
+
+                    <div class="detail-grid">
+
+                        <div class="detail-item">
+                            <span>Interaction ID</span>
+                            <strong id="detail-id">N/A</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Sender Agent</span>
+                            <strong id="detail-sender">N/A</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Receiver Agent</span>
+                            <strong id="detail-receiver">N/A</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Timestamp</span>
+                            <strong id="detail-timestamp">N/A</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Gateway Decision -->
+                <div class="activity-section detail-section">
+
+                    <h2>Gateway Decision</h2>
+
+                    <div class="gateway-decision-content">
+                        <h3 id="decision-heading">N/A</h3>
+                        <p id="detail-reason">No decision information available.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Communication Content -->
+                <div class="activity-section detail-section">
+
+                    <h2>Communication Content</h2>
+
+                    <p class="detail-description">
+                        Recorded interaction details evaluated by the Synex Security Gateway.
+                    </p>
+
+                    <div class="detail-grid">
+
+                        <div class="detail-item">
+                            <span>Requested Action</span>
+                            <strong id="detail-action">N/A</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Requested Resource</span>
+                            <strong id="detail-resource">N/A</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Related Interaction History -->
+                <div class="activity-section detail-section">
+
+                    <h2>Related Interaction History</h2>
+
+                    <p class="detail-description">
+                        Other recorded interactions involving this sender agent.
+                    </p>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Sender</th>
+                                    <th>Receiver</th>
+                                    <th>Action</th>
+                                    <th>Decision</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="related-interactions-table">
+
+                                <tr>
+                                    <td colspan="5">Loading related interactions...</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <button id="back-to-dashboard-button">
+                    ← Back to Live Monitoring
+                </button>
+
+            </section>
+
+
+            <!-- Live Monitoring & Interaction Explorer -->
+            <section class="dashboard-content"
+                id="explorer-page">
+
+                <!-- Page Heading -->
+                <div class="welcome-section">
+                    <h2>Live Monitoring & Interaction Explorer</h2>
+                    <p>Observe gateway-inspected communications between registered AI agents.</p>
+                </div>
+
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Communications</p>
+                        <h2 id="explorer-total">0</h2>
+                        <span>Total recorded interactions</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Allowed</p>
+                        <h2 id="explorer-allowed">0</h2>
+                        <span>Approved interactions</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Blocked</p>
+                        <h2 id="explorer-blocked">0</h2>
+                        <span>Rejected interactions</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Held</p>
+                        <h2 id="explorer-held">0</h2>
+                        <span>Requests on hold</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Communication Filters -->
+                <div class="activity-section explorer-section">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Communication Filters</h2>
+                            <p>Filter recorded communications by agent or decision.</p>
+                        </div>
+                    </div>
+
+                    <div class="explorer-filters">
+
+                        <select id="filter-sender">
+                            <option value="all">All senders</option>
+                        </select>
+
+                        <select id="filter-receiver">
+                            <option value="all">All receivers</option>
+                        </select>
+
+                        <select id="filter-decision">
+                            <option value="all">All statuses</option>
+                            <option value="ALLOW">Allowed</option>
+                            <option value="BLOCK">Blocked</option>
+                            <option value="HOLD">Held</option>
+                        </select>
+
+                        <input
+                            type="text"
+                            id="filter-interaction"
+                            placeholder="Search interaction ID..."
+                        >
+
+                    </div>
+
+                    <p id="connected-agents-count" class="explorer-note">
+                        Loading registered agents...
+                    </p>
+
+                </div>
+
+
+                <!-- Communication Graph and Agent Details -->
+                <div class="explorer-layout">
+
+                    <!-- Graph -->
+                    <div class="activity-section graph-section">
+
+                        <div class="section-header">
+                            <div>
+                                <h2>Agent Communication Network</h2>
+                                <p>Visual representation of recorded agent interactions.</p>
+                            </div>
+
+                            <button id="refresh-explorer-button">↻ Refresh</button>
+                        </div>
+
+                        <div id="network-graph" class="network-graph">
+                            <p>Loading communication network...</p>
+                        </div>
+
+
+                        <!-- Graph Legend -->
+                        <div class="graph-legend">
+                            <span><i class="legend-allowed"></i> Allowed</span>
+                            <span><i class="legend-blocked"></i> Blocked</span>
+                            <span><i class="legend-held"></i> Held</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Agent Details Panel -->
+                    <div class="activity-section agent-details-panel">
+
+                        <div class="section-header">
+                            <h2>Agent Details</h2>
+                        </div>
+
+                        <div id="selected-agent-details">
+                            <p>Select an agent in the graph to view its details.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Communication Activity -->
+                <div class="activity-section explorer-section">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Communication Activity</h2>
+                            <p>Latest gateway-inspected interaction records.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Communication ID</th>
+                                    <th>Sender Agent</th>
+                                    <th>Receiver Agent</th>
+                                    <th>Action</th>
+                                    <th>Resource</th>
+                                    <th>Timestamp</th>
+                                    <th>Status</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="explorer-interaction-table">
+
+                                <tr>
+                                    <td colspan="8">Loading communications...</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
